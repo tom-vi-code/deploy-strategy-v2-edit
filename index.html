@@ -1137,6 +1137,13 @@ function autoSave() {
 }
 
 function loadFromStorage() {
+  var DATA_VERSION = 'v2-crunch-split-80';
+  var storedVersion = localStorage.getItem('vi-strategy-data-version');
+  if (storedVersion !== DATA_VERSION) {
+    localStorage.removeItem('vi-strategy-accounts-edit');
+    localStorage.setItem('vi-strategy-data-version', DATA_VERSION);
+    return false;
+  }
   var saved = localStorage.getItem('vi-strategy-accounts-edit');
   if (saved) {
     try {
